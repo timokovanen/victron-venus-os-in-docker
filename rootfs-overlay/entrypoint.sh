@@ -359,8 +359,8 @@ fi
 
 # ── Show service summary ──────────────────────────────────────────────────────
 
-TOTAL_SERVICES=$(find /service -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)
-DISABLED_SERVICES=$(find /service -maxdepth 2 -name "down" 2>/dev/null | wc -l)
+TOTAL_SERVICES=$(find -L /service -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)
+DISABLED_SERVICES=$(find -L /service -maxdepth 2 -name "down" 2>/dev/null | wc -l)
 ENABLED_SERVICES=$((TOTAL_SERVICES - DISABLED_SERVICES))
 
 echo "[entrypoint] Services: $ENABLED_SERVICES enabled, $DISABLED_SERVICES disabled (${TOTAL_SERVICES} total)"
